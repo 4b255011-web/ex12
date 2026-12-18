@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美妝集合店</title>
+  <!-- Font Awesome 4 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    * {box-sizing: border-box;}
+
+    body {margin: 0;font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;background-color: #fdf7f8;
+      color: #333;min-height: 100vh;display: flex;flex-direction: column;}
+
+    header {text-align: center;padding: 28px 16px 12px;}
+
+    header h1 {margin: 0 0 8px;font-size: 28px;color: #8b2e5a;}
+
+    .badges {display: flex;justify-content: center;flex-wrap: wrap;gap: 12px;font-size: 14px;color: #6b4c5b;}
+
+    .badges span {background: #fff;border: 1px solid #f0d6e2;padding: 6px 12px;border-radius: 999px;}
+
+    main {flex: 1;padding: 16px;}
+    form {display: flex;flex-direction: column;align-items: center;}
+
+    table {width: 92%;max-width: 860px;margin: 0 auto;border-collapse: collapse;
+	background-color: #ffffff;box-shadow: 0 6px 20px rgba(139, 46, 90, 0.08);}
+
+    caption {font-size: 20px;font-weight: bold;color: #5e1d3c;margin-bottom: 12px;}
+
+    th, td {border: 1.5px solid #d8b4c5;padding: 12px 10px;text-align: center;vertical-align: middle;}
+
+    thead th {background-color: #8b2e5a;color: #ffffff;font-size: 16px;letter-spacing: 1px;}
+
+    tbody tr:nth-child(even) {background-color: #fff9fb;}
+
+    .product-img {width: 100px;height: 100px;object-fit: cover;border-radius: 8px;border: 1px solid #ead3de;}
+
+    input[type="number"] {width: 84px;padding: 6px;font-size: 16px;text-align: center;border: 1px solid #c99ab0;border-radius: 6px;}
+
+    .total-row td {background-color: #fcebf2;font-size: 18px;font-weight: bold;color: #7a1f4b;}
+
+    .submit-area {margin-top: 24px;text-align: center;}
+
+    button[type="submit"] {
+      background: linear-gradient(135deg, #c93b76, #8b2e5a);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 42px;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(139, 46, 90, 0.28);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button[type="submit"]:hover {transform: translateY(-2px);opacity: 0.96;}
+
+    #summary-box {margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background-color: #eef8f1;
+      border: 1px solid #9fd3b0;
+      color: #1f5c34;
+      display: none;
+      max-width: 860px;
+      width: 92%;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    footer {
+      background-color: #3a2634;
+      color: #f8e8f0;
+      text-align: center;
+      padding: 16px;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fa fa-shopping-bag" aria-hidden="true"></i> 美妝集合店訂購表單</h1>
+    <div class="badges">
+      <span><i class="fa fa-truck" aria-hidden="true"></i> 滿千免運</span>
+    </div>
+  </header>
+
+  <main>
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <table>
+        <caption>商品訂購明細</caption>
+        <thead>
+          <tr>
+            <th>品名</th>
+            <th>圖片</th>
+            <th>單價</th>
+            <th>數量</th>
+            <th>小計</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>超奇肌修護花瓣精萃</td>
+            <td>
+			<img class="product-img" src="images/serum.png" alt="超奇肌修護花瓣精萃">
+            </td>
+            <td><span id="p1">2500</span></td>
+            <td>
+              <input id="q1" name="q1" type="number" min="0" max="999" value="0" oninput="calc();" onchange="calc();">
+            </td>
+            <td><span id="s1">0</span></td>
+          </tr>
+          <tr>
+            <td>超鎖吻霧感唇釉</td>
+            <td>
+			<img class="product-img" src="images/mac.png" alt="超鎖吻霧感唇釉">
+            </td>
+            <td><span id="p2">1200</span></td>
+            <td>
+              <input id="q2" name="q2" type="number" min="0" max="999" value="0" oninput="calc();" onchange="calc();">
+            </td>
+            <td><span id="s2">0</span></td>
+          </tr>
+          <tr>
+            <td>超漾光高防曬妝前乳SPF50+</td>
+            <td>
+			<img class="product-img" src="images/sunscreen.png" alt="超漾光高防曬妝前乳SPF50+">
+            </td>
+            <td><span id="p3">1800</span></td>
+            <td>
+              <input id="q3" name="q3" type="number" min="0" max="999" value="0" oninput="calc();" onchange="calc();">
+            </td>
+            <td><span id="s3">0</span></td>
+          </tr>
+          <tr class="total-row">
+            <td>合計</td>
+            <td colspan="3"></td>
+            <td>NT$ <span id="total">0</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="submit-area">
+        <button type="submit">
+          <i class="fa fa-check-circle" aria-hidden="true"></i> 存檔送出
+        </button>
+      </div>
+
+      <div id="summary-box"></div>
+    </form>
+  </main>
+
+ <footer>
+    <i class="fa fa-id-card" aria-hidden="true"></i> 學號：4b255011 姓名：張絮童
+  </footer>
+
+  <script>
+    function clampQuantity(inputEl) {
+      let val = parseInt(inputEl.value, 10);
+      if (Number.isNaN(val) || val < 0) val = 0;
+      if (val > 999) val = 999;
+      inputEl.value = val;
+      return val;
+    }
+
+    function calc() {
+      const p1 = Number(document.getElementById("p1").innerText);
+      const p2 = Number(document.getElementById("p2").innerText);
+      const p3 = Number(document.getElementById("p3").innerText);
+
+      const q1 = clampQuantity(document.getElementById("q1"));
+      const q2 = clampQuantity(document.getElementById("q2"));
+      const q3 = clampQuantity(document.getElementById("q3"));
+
+      const s1 = p1 * q1;
+      const s2 = p2 * q2;
+      const s3 = p3 * q3;
+      const total = s1 + s2 + s3;
+
+      document.getElementById("s1").innerText = s1;
+      document.getElementById("s2").innerText = s2;
+      document.getElementById("s3").innerText = s3;
+      document.getElementById("total").innerText = total;
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      calc();
+
+      const q1 = Number(document.getElementById("q1").value);
+      const q2 = Number(document.getElementById("q2").value);
+      const q3 = Number(document.getElementById("q3").value);
+      const total = Number(document.getElementById("total").innerText);
+
+      const box = document.getElementById("summary-box");
+      box.style.display = "block";
+      box.innerHTML =
+        "<strong>已記錄訂購資料：</strong><br>" +
+        "超奇肌修護花瓣精萃 × " + q1 +
+        "、超鎖吻霧感唇釉 × " + q2 +
+        "、超漾光高防曬妝前乳SPF50+ × " + q3 +
+        "<br><strong>合計金額：NT$ " + total + "</strong>";
+    }
+
+    calc();
+  </script>
+</body>
+</html>
